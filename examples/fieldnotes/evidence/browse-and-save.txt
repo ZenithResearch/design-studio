@@ -1,0 +1,14 @@
+Fieldnotes synthetic fixture | Browse & save
+
+Source: fixture.html, SHA-256 c15f53eb249ee14a2a4c1c96a22d1fdec4c984c3a3ab5b8b7600ba481795bc4a
+Browser: Chromium 158.0.8127.107
+Viewport: 360 × 460 CSS pixels, device scale factor 2.
+
+Observed in the default implementation:
+1. Open the fixture. Library shelf is visible (shelf-capture.png).
+2. Select Tidal Forms. Its detail heading is visible (detail-capture.png).
+3. Choose Save to reading list. The button reads Saved to reading list and is disabled.
+4. Choose Library shelf. The catalog heading is visible again.
+
+Coverage ends at the button acknowledgement and return navigation.
+The personal reading list screen is a proposal. Persistence across visits was not exercised.

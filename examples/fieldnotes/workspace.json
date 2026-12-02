@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "fieldnotes-library",
+  "title": "Fieldnotes Library",
+  "groups": [
+    {
+      "id": "discovery",
+      "title": "Browse & read"
+    },
+    {
+      "id": "collection",
+      "title": "Personal library"
+    }
+  ],
+  "screens": [
+    {
+      "id": "library-shelf",
+      "title": "Library shelf",
+      "group": "discovery",
+      "intent": "Browse the collection and open Tidal Forms to read its details.",
+      "proposal": {
+        "file": "assets/shelf-proposal.png",
+        "source": "Editorial shelf study · proposal 01"
+      },
+      "capture": {
+        "file": "assets/shelf-capture.png",
+        "source": "Fieldnotes HTML fixture · initial screen · 360 × 460"
+      },
+      "evidence": [
+        {
+          "summary": "Opening Tidal Forms shows the detail screen.",
+          "file": "evidence/browse-and-save.txt"
+        }
+      ]
+    },
+    {
+      "id": "volume-detail",
+      "title": "Volume detail",
+      "group": "discovery",
+      "intent": "Inspect the volume and save it to the reading list.",
+      "proposal": {
+        "file": "assets/detail-proposal.png",
+        "source": "Reading action study · proposal 01"
+      },
+      "capture": {
+        "file": "assets/detail-capture.png",
+        "source": "Fieldnotes HTML fixture · after selecting Tidal Forms · 360 × 460"
+      },
+      "evidence": [
+        {
+          "summary": "Save changes the button to its acknowledged state.",
+          "file": "evidence/browse-and-save.txt"
+        }
+      ]
+    },
+    {
+      "id": "reading-list",
+      "title": "Reading list",
+      "group": "collection",
+      "intent": "Return to saved volumes from a personal reading list.",
+      "proposal": {
+        "file": "assets/list-proposal.png",
+        "source": "Personal collection study · proposal 01"
+      },
+      "evidence": []
+    }
+  ]
+}

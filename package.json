@@ -1,0 +1,26 @@
+{
+  "name": "design-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local canvas for reviewing application screens, implementation captures and verification evidence.",
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZenithResearch/design-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ZenithResearch/design-studio/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node studio.mjs serve",
+    "test": "node --test tests/workspace.test.mjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

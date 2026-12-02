@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172826" />
+    <title>Design Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/studio.css" />
+    <script type="module" src="/studio.mjs"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand"><i class="mark" aria-hidden="true"></i>Design Studio</div>
+      <span class="context">Screen review</span>
+      <div class="actions">
+        <span id="status" role="status"></span><button id="save" disabled>Save review</button>
+        <details id="files">
+          <summary aria-label="Review file options">•••</summary>
+          <div>
+            <button id="export">Export review JSON</button><button id="import">Import review JSON</button>
+          </div>
+        </details>
+        <input id="upload" type="file" accept="application/json,.json" hidden />
+      </div>
+    </header>
+    <main>
+      <section class="board" aria-label="Screen review canvas">
+        <div class="board-head">
+          <div>
+            <div class="eyebrow">Workspace</div>
+            <h1 id="title">Loading workspace…</h1>
+          </div>
+          <div class="layers" role="group" aria-label="Canvas visuals">
+            <button id="proposal" aria-pressed="true">Proposals</button
+            ><button id="capture" aria-pressed="false">Captures</button>
+          </div>
+        </div>
+        <div class="flow-bar">
+          <label for="flow">Flow</label
+          ><select id="flow"></select
+          ><span class="divider">/</span><span id="count"></span>
+        </div>
+        <div class="surface">
+          <div
+            id="viewport"
+            tabindex="0"
+            aria-label="Canvas. Drag the background to pan. Use arrow keys to pan or move a focused screen."
+          >
+            <div id="world"></div>
+          </div>
+          <p id="empty" hidden>This flow has no screens.</p>
+          <div class="zoom">
+            <button id="out" aria-label="Zoom out">−</button><output id="scale">100%</output
+            ><button id="in" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Screen inspector">
+        <div class="aside-head">
+          <span class="eyebrow">Inspector</span
+          ><select id="jump" aria-label="Inspect screen"></select>
+        </div>
+        <div id="inspector" hidden>
+          <h2 id="screen-title"></h2>
+          <code id="screen-id"></code>
+          <section>
+            <h3>Function</h3>
+            <p id="intent"></p>
+          </section>
+          <section>
+            <h3>Visual sources</h3>
+            <div id="sources"></div>
+            <button id="compare">Compare visuals <span aria-hidden="true">↗</span></button>
+          </section>
+          <section>
+            <h3>Verification evidence</h3>
+            <div id="evidence"></div>
+          </section>
+          <section class="notes">
+            <label for="note">Review note</label
+            ><textarea id="note" placeholder="Record a finding or open question…" rows="4"></textarea>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <dialog id="comparison">
+      <header>
+        <div>
+          <div class="eyebrow">Visual comparison</div>
+          <h2 id="comparison-title"></h2>
+        </div>
+        <button id="close" aria-label="Close comparison">Close</button>
+      </header>
+      <div id="pair"></div>
+    </dialog>
+    <dialog id="error">
+      <h2>Studio message</h2>
+      <p id="message"></p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </body>
+</html>

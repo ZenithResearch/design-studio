@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fieldnotes · Reading room</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fbf8f0;
+        color: #1d302d;
+        font:
+          14px 'Helvetica Neue',
+          Arial,
+          sans-serif;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        color: inherit;
+      }
+      header {
+        height: 51px;
+        border-bottom: 1px solid #cecfc2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 21px;
+        font-size: 12px;
+      }
+      header strong {
+        font:
+          bold 23px Georgia,
+          serif;
+        letter-spacing: -1.3px;
+      }
+      header span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      header i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 100%;
+        background: #ce603c;
+      }
+      main {
+        padding: 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal 36px/0.98 Georgia,
+          serif;
+        letter-spacing: -1.7px;
+      }
+      h2 {
+        font:
+          normal 21px Georgia,
+          serif;
+        letter-spacing: -0.7px;
+      }
+      .kicker {
+        font:
+          600 10px/1.2 ui-monospace,
+          monospace;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin: 10px 0 18px;
+      }
+      .top small {
+        font:
+          12px Georgia,
+          serif;
+        color: #516256;
+      }
+      .shelf {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 13px;
+      }
+      .book {
+        padding: 0;
+        text-align: left;
+        border: 0;
+        background: none;
+      }
+      .cover {
+        position: relative;
+        height: 174px;
+        overflow: hidden;
+        isolation: isolate;
+        background: #174d62;
+        color: #ffe8bb;
+        box-shadow: inset 5px 0 #0002;
+        display: block;
+        padding: 13px 11px;
+      }
+      .cover b {
+        font:
+          normal 30px/0.88 Georgia,
+          serif;
+        letter-spacing: -1.2px;
+        position: relative;
+        z-index: 1;
+        display: block;
+      }
+      .cover i {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 57%;
+        background: repeating-radial-gradient(ellipse at 108% 100%, #f4dbad 0 3px, transparent 4px 10px);
+      }
+      .cover.two {
+        background: #d35c3c;
+        color: #352717;
+      }
+      .two i {
+        background: conic-gradient(from 180deg at 50% 100%, transparent 0 25%, #f3c893 0 50%, transparent 0) 0
+          0/33px 31px;
+      }
+      .book em {
+        display: block;
+        font:
+          normal 17px Georgia,
+          serif;
+        margin: 8px 0 2px;
+      }
+      .book small,
+      .sub {
+        color: #56605b;
+        font-size: 11px;
+      }
+      .list {
+        border-top: 1px solid #a6ada1;
+        margin-top: 19px;
+        padding-top: 13px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #d4d4ca;
+        padding: 11px 0;
+      }
+      .row span {
+        font:
+          15px Georgia,
+          serif;
+      }
+      .row small {
+        font-size: 10px;
+        color: #5e695f;
+      }
+      .link {
+        border: 0;
+        background: none;
+        font-size: 12px;
+        padding: 0;
+      }
+      .detail {
+        padding: 0;
+      }
+      .stage {
+        background: #d4ddcf;
+        display: grid;
+        place-items: center;
+        height: 208px;
+      }
+      .stage .cover {
+        width: 118px;
+        height: 163px;
+        transform: rotate(-7deg);
+        box-shadow:
+          5px 7px 2px #23362822,
+          inset 4px 0 #0002;
+      }
+      .info {
+        padding: 17px 20px;
+      }
+      .info h1 {
+        margin: 8px 0;
+        font-size: 34px;
+      }
+      .info p {
+        font:
+          15px/1.4 Georgia,
+          serif;
+        color: #475348;
+        max-width: 29ch;
+      }
+      .save {
+        background: #24473e;
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 10px 15px;
+        margin-top: 13px;
+      }
+      .proposed .stage {
+        background: #b8cecf;
+      }
+      .proposed .save {
+        width: 100%;
+        background: #203f3a;
+      }
+      .proposed .cover:not(.two) {
+        background: #125268;
+      }
+      .proposed .catalog-title {
+        font-style: italic;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fieldnotes.</strong><span><i></i> Reading room</span>
+    </header>
+    <main id="catalog">
+      <div class="kicker">Collection</div>
+      <div class="top">
+        <h1 class="catalog-title">Library shelf</h1>
+        <small>2 volumes</small>
+      </div>
+      <div class="shelf">
+        <button class="book" id="open-book">
+          <span class="cover"
+            ><b>Tidal<br />Forms</b><i></i></span
+          ><em>Tidal Forms</em><small>Marine studies</small>
+        </button>
+        <div class="book">
+          <span class="cover two"
+            ><b>Colour<br />Field</b><i></i></span
+          ><em>Colour Field</em><small>Design studies</small>
+        </div>
+      </div>
+      <section class="list">
+        <h2>Reading notes</h2>
+        <div class="row"><span>Lines of the littoral</span><small>Essay · 6 min</small></div>
+        <div class="row"><span>Making a colour index</span><small>Essay · 4 min</small></div>
+      </section>
+    </main>
+    <main id="detail" class="detail" hidden>
+      <div class="stage">
+        <span class="cover"
+          ><b>Tidal<br />Forms</b><i></i
+        ></span>
+      </div>
+      <div class="info">
+        <button id="back" class="link">← Library shelf</button>
+        <h1>Tidal Forms</h1>
+        <p>A field guide to the shapes and rhythms of the intertidal coast.</p>
+        <button id="save" class="save">Save to reading list</button>
+      </div>
+    </main>
+    <main id="saved" hidden>
+      <div class="kicker">Personal collection</div>
+      <div class="top">
+        <h1>Reading list</h1>
+        <small>1 volume</small>
+      </div>
+      <div class="shelf">
+        <div class="book">
+          <span class="cover"
+            ><b>Tidal<br />Forms</b><i></i></span
+          ><em>Tidal Forms</em><small>Marine studies</small>
+        </div>
+      </div>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const proposal = params.get('mode') === 'proposal';
+      document.body.classList.toggle('proposed', proposal);
+      function show(id) {
+        for (const main of document.querySelectorAll('main')) main.hidden = main.id !== id;
+      }
+      document.querySelector('#open-book').onclick = () => show('detail');
+      document.querySelector('#back').onclick = () => show('catalog');
+      document.querySelector('#save').onclick = (event) => {
+        event.target.textContent = 'Saved to reading list';
+        event.target.disabled = true;
+      };
+      if (proposal && ['detail', 'saved'].includes(params.get('screen'))) show(params.get('screen'));
+    </script>
+  </body>
+</html>
